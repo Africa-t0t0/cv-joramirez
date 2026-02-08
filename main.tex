@@ -1,0 +1,338 @@
+\documentclass[10pt, letterpaper]{article}
+
+% Packages:
+\usepackage[
+    ignoreheadfoot, % set margins without considering header and footer
+    top=2 cm, % seperation between body and page edge from the top
+    bottom=2 cm, % seperation between body and page edge from the bottom
+    left=2 cm, % seperation between body and page edge from the left
+    right=2 cm, % seperation between body and page edge from the right
+    footskip=1.0 cm, % seperation between body and footer
+    % showframe % for debugging 
+]{geometry} % for adjusting page geometry
+\usepackage{titlesec} % for customizing section titles
+\usepackage{tabularx} % for making tables with fixed width columns
+\usepackage{array} % tabularx requires this
+\usepackage[dvipsnames]{xcolor} % for coloring text
+\definecolor{primaryColor}{RGB}{0, 0, 0} % define primary color
+\usepackage{enumitem} % for customizing lists
+\usepackage{fontawesome5} % for using icons
+\usepackage{amsmath} % for math
+\usepackage[
+    pdftitle={Jorge Ramírez Zamorano CV},
+    pdfauthor={John Doe},
+    pdfcreator={LaTeX with RenderCV},
+    colorlinks=true,
+    urlcolor=primaryColor
+]{hyperref} % for links, metadata and bookmarks
+\usepackage[pscoord]{eso-pic} % for floating text on the page
+\usepackage{calc} % for calculating lengths
+\usepackage{bookmark} % for bookmarks
+\usepackage{lastpage} % for getting the total number of pages
+\usepackage{changepage} % for one column entries (adjustwidth environment)
+\usepackage{paracol} % for two and three column entries
+\usepackage{ifthen} % for conditional statements
+\usepackage{needspace} % for avoiding page brake right after the section title
+\usepackage{iftex} % check if engine is pdflatex, xetex or luatex
+
+% Ensure that generate pdf is machine readable/ATS parsable:
+\ifPDFTeX
+    \input{glyphtounicode}
+    \pdfgentounicode=1
+    \usepackage[T1]{fontenc}
+    \usepackage[utf8]{inputenc}
+    \usepackage{lmodern}
+\fi
+
+\usepackage{charter}
+
+% Some settings:
+%\raggedright
+\AtBeginEnvironment{adjustwidth}{\partopsep0pt} % remove space before adjustwidth environment
+\pagestyle{empty} % no header or footer
+\setcounter{secnumdepth}{0} % no section numbering
+\setlength{\parindent}{0pt} % no indentation
+\setlength{\topskip}{0pt} % no top skip
+\setlength{\columnsep}{0.15cm} % set column seperation
+\pagenumbering{gobble} % no page numbering
+
+\titleformat{\section}{\needspace{4\baselineskip}\bfseries\large}{}{0pt}{}[\vspace{1pt}\titlerule]
+
+\titlespacing{\section}{
+    % left space:
+    -1pt
+}{
+    % top space:
+    0.3 cm
+}{
+    % bottom space:
+    0.2 cm
+} % section title spacing
+
+\renewcommand\labelitemi{$\vcenter{\hbox{\small$\bullet$}}$} % custom bullet points
+\newenvironment{highlights}{
+    \begin{itemize}[
+        topsep=0.10 cm,
+        parsep=0.10 cm,
+        partopsep=0pt,
+        itemsep=0pt,
+        leftmargin=0 cm + 10pt
+    ]
+}{
+    \end{itemize}
+} % new environment for highlights
+
+
+\newenvironment{highlightsforbulletentries}{
+    \begin{itemize}[
+        topsep=0.10 cm,
+        parsep=0.10 cm,
+        partopsep=0pt,
+        itemsep=0pt,
+        leftmargin=10pt
+    ]
+}{
+    \end{itemize}
+} % new environment for highlights for bullet entries
+
+\newenvironment{onecolentry}{
+    \begin{adjustwidth}{
+        0 cm + 0.00001 cm
+    }{
+        0 cm + 0.00001 cm
+    }
+}{
+    \end{adjustwidth}
+} % new environment for one column entries
+
+\newenvironment{twocolentry}[2][]{
+    \onecolentry
+    \def\secondColumn{#2}
+    \setcolumnwidth{\fill, 4.5 cm}
+    \begin{paracol}{2}
+}{
+    \switchcolumn \raggedleft \secondColumn
+    \end{paracol}
+    \endonecolentry
+} % new environment for two column entries
+
+\newenvironment{threecolentry}[3][]{
+    \onecolentry
+    \def\thirdColumn{#3}
+    \setcolumnwidth{, \fill, 4.5 cm}
+    \begin{paracol}{3}
+    {\raggedright #2} \switchcolumn
+}{
+    \switchcolumn \raggedleft \thirdColumn
+    \end{paracol}
+    \endonecolentry
+} % new environment for three column entries
+
+\newenvironment{header}{
+    \setlength{\topsep}{0pt}\par\kern\topsep\centering\linespread{1.5}
+}{
+    \par\kern\topsep
+} % new environment for the header
+
+\newcommand{\placelastupdatedtext}{% \placetextbox{<horizontal pos>}{<vertical pos>}{<stuff>}
+  \AddToShipoutPictureFG*{% Add <stuff> to current page foreground
+    \put(
+        \LenToUnit{\paperwidth-2 cm-0 cm+0.05cm},
+        \LenToUnit{\paperheight-1.0 cm}
+    ){\vtop{{\null}\makebox[0pt][c]{
+        \small\color{gray}\textit{Last updated in September 2024}\hspace{\widthof{Last updated in September 2024}}
+    }}}%
+  }%
+}%
+
+% save the original href command in a new command:
+\let\hrefWithoutArrow\href
+
+% new command for external links:
+
+
+\begin{document}
+    \newcommand{\AND}{\unskip
+        \cleaders\copy\ANDbox\hskip\wd\ANDbox
+        \ignorespaces
+    }
+    \newsavebox\ANDbox
+    \sbox\ANDbox{$|$}
+
+    \begin{header}
+        \fontsize{25 pt}{25 pt}\selectfont Jorge Ramírez Zamorano
+
+        \vspace{5 pt}
+
+        \normalsize
+        \mbox{Santiago - Chile}%
+        \kern 5.0 pt%
+        \AND%
+        \kern 5.0 pt%
+        \mbox{\hrefWithoutArrow{mailto:jorge.ramirezz@mail.udp.cl}{jorge.ramirezz@mail.udp.cl}}%
+        \kern 5.0 pt%
+        \AND%
+        \kern 5.0 pt%
+        \mbox{\hrefWithoutArrow{tel:+56981384850}{(+569) 81384850}}%
+        \kern 5.0 pt%
+        \AND%
+        \kern 5.0 pt%
+        \mbox{\hrefWithoutArrow{https://www.linkedin.com/in/j0ramirez/}{linkedin.com/in/j0ramirez}}%
+        \kern 5.0 pt%
+        \AND%
+        \kern 5.0 pt%
+        \mbox{\hrefWithoutArrow{https://github.com/Africa-t0t0}{github.com/Africa-t0t0}}%
+    \end{header}
+
+    \vspace{5 pt - 0.3 cm}
+
+
+    \section{Perfil Personal}
+        
+        \begin{onecolentry}
+\textbf{Ingeniero de Software} con experiencia en desarrollo \textbf{Full Stack} y \textbf{Arquitectura Cloud}. Mi stack principal se centra en \textbf{Python (Django, Flask)} y el ecosistema \textbf{React (Next.js, TailwindCSS)} para la creación de interfaces modernas y escalables.
+Poseo fuerte expertise en \textbf{AWS} y \textbf{Docker}, integrando contenedores en la orquestación de flujos serverless con \textbf{Step Functions}, y en el procesamiento eficiente de datos utilizando \textbf{Pandas}. Cuento con experiencia versátil en diseño y gestión de bases de datos relacionales (\textbf{PostgreSQL}) y no relacionales (\textbf{MongoDB}). Orientado a resultados técnicos tangibles: reducción de tiempos de proceso, optimización de despliegues y modernización de infraestructura.
+        \end{onecolentry}
+
+        \vspace{0.2 cm}
+
+    \section{Historial Académico}
+
+
+        \begin{twocolentry}{
+            Mar 2016 – Dic 2022
+        }
+            \textbf{Universidad Diego Portales}, Ingeniería Civil en Informática y Telecomunicaciones.\end{twocolentry}
+
+        \vspace{0.10 cm}
+
+
+    
+    \section{Experiencia Laboral}
+
+        \begin{twocolentry}{
+            Mayo 2024 – Actualidad
+        }
+            \textbf{Ingeniero de Software}, LarrainVial\end{twocolentry}
+
+        \vspace{0.10 cm}
+        \begin{onecolentry}
+            \begin{highlights}
+                \item Diseñé, desarrollé y mantuve aplicaciones web clave para múltiples áreas de la AGF, optimizando procesos internos mediante \textbf{React/Next.js} en el frontend, \textbf{Flask} para API's, bases de datos como MongoDB/PostgreSQL, y despliegue en \textbf{AWS (Lambda, S3, EC2)}.
+                
+                \item Refactoricé el frontend de las aplicaciones existentes, enfocándome en lograr un diseño modular, reutilización de componentes y eliminación de requests innecesarias/repetitivas, logrando una reducción \textbf{del 20\%} en tiempos de carga. Además, definí e implementé guidelines de desarrollo frontend para el equipo.
+                
+                \item Integré servicios de AWS (S3, EC2, Lambda, Step Functions) en aplicaciones web internas para facilitar operaciones de usuarios sin otorgarles acceso directo a AWS. Implementé funcionalidades como visualización de estados de deploys, gestión de whitelist en security groups y obtención de archivos desde S3.
+
+                \item Reduje el tiempo de ejecución de la \textbf{orquestación de procesos en un 66\%} al deprecar la antigua solución basada en Luigi y migrar a \textbf{AWS Step Functions}, lo que permitió ejecutar múltiples procesos en paralelo sin aumentar los costos.
+            
+                \item Utilicé Pandas para transformación de datos, análisis de series temporales y creación de visualizaciones que facilitan la interpretación de métricas.
+
+                \item Administración integral de servicios e instancias en AWS, incluyendo configuración de monitoreo con CloudWatch, gestión de accesos con IAM, administración de dominios con Route 53, autenticación mediante Cognito, orquestación de procesos con Step Functions e implementación de pipelines CI/CD con CodeDeploy.
+                \item Utilicé Trello con metodología ágil para organizar sprints de 2 semanas, priorizando tareas y asegurando entregas dentro de los tiempos establecidos.
+
+                
+            \end{highlights}
+        \end{onecolentry}
+
+
+        \vspace{0.2 cm}
+
+        \begin{twocolentry}{
+            Jul 2022 – Mayo 2024
+        }
+            \textbf{Ingeniero de Software}, VIGIGO\end{twocolentry}
+
+        \vspace{0.10 cm}
+        \begin{onecolentry}
+            \begin{highlights}
+                \item Diseñé e implementé CRUDs y visualizadores con vistas basadas en clases, formularios validados y paginación/filtrado, asegurando consistencia de datos mediante migraciones y pruebas integradas.
+                \item Desarrollé herramientas para el control y movimiento de drones mediante Google Maps, utilizando \textbf{Drawing Tools} para facilitar el trazado y obtención de coordenadas en el mapa.
+                \item Implementé \textbf{Django Channels} para mostrar la posición de drones en tiempo real, y desarrollé notificaciones push en la plataforma para informar la detección de focos de incendio.
+                \item Refactoricé y automaticé procesos utilizando la librería \textbf{Celery} y \textbf{Channels} para informar el término de tareas en segundo plano. Adicionalmente se utiliza la librería \textbf{Asyncio} para tener versiones alternas locales de los procesos que se ejecutaban en el servidor (esto para permitir que procesos demorosos no fallaran por timeout).
+                \item Refactoricé procesos legatarios utilizando librerías más modernas de análisis de datos, como \textbf{Pandas} y \textbf{Numpy} para el manejo de archivos CSV.
+                \item Colaboré en equipos ágiles utilizando Trello para la gestión visual de sprints, participando activamente en planning, dailies y retrospectivas.
+            \end{highlights}
+        \end{onecolentry}
+            \vspace{0.4 cm}  % Ajusta este valor según necesites
+
+    
+    \section{Proyectos Personales}
+
+        \begin{twocolentry}{
+            \href{https://github.com/Africa-t0t0/PromptBox}{https://github.com/Africa-t0t0/PromptBox}
+        }
+            \textbf{Prompt Box}\end{twocolentry}
+
+        \vspace{0.1 cm}
+        \begin{onecolentry}
+            \begin{highlights}
+                \item Aplicación web que permite el uso de la \textbf{API de OpenAI} mediante el SDK de Python, diseñada para facilitar el acceso a los modelos en entornos con restricciones de uso. La solución incluye un frontend construido en \textbf{React}, un backend en \textbf{Flask} para procesar consultas a la API y un servidor de autenticación que utiliza \textbf{JWT} para garantizar que solo usuarios registrados en la plataforma puedan hacer consultas.
+                \item Tecnologías: Flask, React, OpenAI SDK, PostgreSQL, Bootstrap.
+            \end{highlights}
+        \end{onecolentry}
+
+        \vspace{0.2 cm}
+
+        \begin{twocolentry}{
+            \href{https://github.com/Africa-t0t0/interests\_subscriber}{https://github.com/Africa-t0t0/interests_subscriber}
+        }
+            \textbf{Interest Subscriber}\end{twocolentry}
+
+        \vspace{0.1 cm}
+        \begin{onecolentry}
+            \begin{highlights}
+                \item Aplicación web que utiliza el \textbf{SDK de OpenAI} para scrapear eventos próximos según los intereses disponibles en la página. Diariamente se ejecuta una rutina que obtiene los eventos cercanos y los almacena en \textbf{Mongo}. El usuario puede suscribirse a uno o más intereses, y posteriormente visualizarlos en formato lista o en una agenda que utiliza \textbf{FullCalendar}. También cuenta con un login que utiliza \textbf{JWT} para la validación de las solicitudes de usuarios.
+                \item Tecnologías: Next.js, Express.js, OpenAI SDK, Mongo, TailWindCSS.
+            \end{highlights}
+        \end{onecolentry}
+
+        \vspace{0.2 cm}
+    
+    \section{Stack Tecnológico}
+
+
+        \begin{onecolentry}
+            \begin{highlights}
+                \item \textbf{Lenguajes:} Python, JS/TS, SQL, Mongo, C++, HTML, CSS, TailwindCSS.
+            \end{highlights}
+        \end{onecolentry}
+
+        \vspace{0.2 cm}
+
+        \begin{onecolentry}
+            \begin{highlights}
+                \item \textbf{Tecnologías:} Django, Flask, React, Express.js, Next.js, Docker, Redis, Git, AWS
+            \end{highlights}
+        \end{onecolentry}
+
+        \vspace{0.2 cm}
+
+    \section{Referencias}
+
+
+        \begin{onecolentry}
+            \begin{highlights}
+                \item \textbf{VIGIGO:} Gustavo Soto - Ingeniero de Software Senior - +56985630447.
+            \end{highlights}
+        \end{onecolentry}
+
+        \vspace{0.2 cm}
+
+
+    \section{Intereses}
+
+
+        \begin{onecolentry}
+            \begin{highlights}
+                \item Instrumentos musicales.
+                \item Boxeo.
+                \item Padel/Tenis.
+                \item Video juegos.
+            \end{highlights}
+        \end{onecolentry}
+
+        \vspace{0.2 cm}
+    
+
+\end{document}
